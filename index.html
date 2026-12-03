@@ -113,6 +113,7 @@
               <a href="/netstudy/">네트워크관리사</a>
               <a href="/linuxstudy/">리눅스마스터</a>
               <a href="/vibe/" aria-current="page">생성형 AI 용어집 <span aria-hidden="true">✓</span></a>
+              <a href="/pytorchstudy/" data-owner-only hidden>PyTorch·CNN</a>
             </nav>
           </details>
           <button id="vibe-auth-open" type="button" class="vibe-account-button">로그인</button>
@@ -5338,6 +5339,8 @@
   <script>
     document.addEventListener("click", event => { const picker=document.getElementById("vibe-app-switcher"); if(!picker.contains(event.target))picker.open=false; });
     document.addEventListener("keydown", event => { if(event.key==="Escape"){const picker=document.getElementById("vibe-app-switcher");if(picker.open){picker.open=false;picker.querySelector("summary").focus();}} });
+    // 사이트 주인 계정(Supabase 사용자 ID)으로 로그인했을 때만 보이는 바로가기. 메뉴에서만 숨길 뿐 링크한 사이트는 공개되어 있다.
+    document.getElementById("vibe-app-switcher").addEventListener("toggle", event => { if(!event.target.open)return; let owner=null; try{owner=StudySharedAuth.owner(localStorage);}catch{} for(const link of event.target.querySelectorAll("[data-owner-only]"))link.hidden=owner!=="85b50db0-daec-4d3e-ad3b-44ba1cf12b4d"; });
   </script>
   <!-- 서비스 워커 등록: 오프라인 실행 지원 -->
   <script>
